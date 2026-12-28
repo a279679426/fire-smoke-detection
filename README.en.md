@@ -1,17 +1,35 @@
-# fire-smoke-detection
+# Fire and Smoke Detection
 
-English · [简体中文](README.md)
+[简体中文](README.md) · **English**
 
-**YOLO11 experimental training logs for fire and smoke detection.**
+Inspect three YOLO11 runs covering fire, smoke and other objects. Compare two validation metrics and try the training entry point on your own dataset.
 
-Use the included logs to inspect experiment behavior, and bring an authorized dataset for reproduction.
+## Validation results
 
-## Getting started
+Each row shows the final epoch. Select a run to inspect its full history.
 
-Check the documented dataset format and review the result CSV files before training.
+| Run | Epochs | mAP50 | mAP50–95 |
+|---|---:|---:|---:|
+| [exp](results/exp/results.csv) | 23 | 36.69% | 18.18% |
+| [exp3](results/exp3/results.csv) | 20 | 40.03% | 19.94% |
+| [exp33](results/exp33/results.csv) | 2 | 4.86% | 1.49% |
 
-See the [project setup and source notes](README.md) for its configuration and runtime details.
+## Quick start
 
-## Project entry point
+The logged results are ready to inspect. For training, prepare paired images and YOLO labels using the class order in `dataset.yaml`.
 
-[train.py](train.py)
+```sh
+python train.py --check
+python -m pip install -r requirements.txt
+python train.py --epochs 1 --batch 2
+```
+
+Create train and val splits under both `dataset/images` and `dataset/labels`. Check directories before the one-epoch run. Use `--data` for another dataset root.
+
+## Usage notes
+
+Original images and model weights are absent. The table reports historical validation results. This experiment is unsuitable for operational fire alarms.
+
+## Files and resources
+
+[train.py](train.py) · [dataset.yaml](dataset.yaml) · [summary.md](summary.md) · [Notices](NOTICE.md)
