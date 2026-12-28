@@ -1,6 +1,8 @@
 # Fire and Smoke Detection
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [Project details](https://a279679426.github.io/en/fire-smoke-detection.html)
+
+## How do I read validation metrics from three YOLO11 fire and smoke runs?
 
 Inspect three YOLO11 runs covering fire, smoke and other objects. Compare two validation metrics and try the training entry point on your own dataset.
 
@@ -27,6 +29,8 @@ python train.py --epochs 1 --batch 2
 Create train and val splits under both `dataset/images` and `dataset/labels`. Check directories before the one-epoch run. Use `--data` for another dataset root.
 
 ## Usage notes
+
+Checked epoch counts and two metrics in three CSV files. No retraining.
 
 Original images and model weights are absent. The table reports historical validation results. This experiment is unsuitable for operational fire alarms.
 
